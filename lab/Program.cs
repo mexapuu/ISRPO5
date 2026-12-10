@@ -211,3 +211,113 @@
 //     }
 // }
 
+Console.Write("Введите пароль: ");
+string? password = Console.ReadLine();
+
+Console.Write("Подтвердите пароль: ");
+string? confirm = Console.ReadLine();
+
+if (password == confirm) {
+    Console.WriteLine("Пароль принят");
+}
+else {
+    Console.WriteLine("Пароль не принят");
+}
+
+
+Console.Write("Введите ваш возраст: ");
+if (int.TryParse(Console.ReadLine(), out int age)) {
+    string access = age >= 18 ? "Доступ разрешён" : "Доступ запрещён";
+    Console.WriteLine(access);
+}
+else {
+    Console.WriteLine("Некорректный ввод возраста.");
+}
+
+
+Console.Write("Введите первое число: ");
+double num1 = double.Parse(Console.ReadLine()!);
+
+Console.Write("Введите второе число: ");
+double num2 = double.Parse(Console.ReadLine()!);
+
+Console.Write("Введите операцию (+, -, *, /): ");
+string? op = Console.ReadLine();
+
+switch (op) {
+    case "+":
+        Console.WriteLine($"{num1} + {num2} = {num1 + num2}");
+        break;
+    case "-":
+        Console.WriteLine($"{num1} - {num2} = {num1 - num2}");
+        break;
+    case "*":
+        Console.WriteLine($"{num1} * {num2} = {num1 * num2}");
+        break;
+    case "/":
+        if (num2 != 0) {
+            Console.WriteLine($"{num1} / {num2} = {num1 / num2}");
+        }
+        else {
+            Console.WriteLine("Ошибка: деление на ноль!");
+        }
+        break;
+    default:
+        Console.WriteLine("Неизвестная операция.");
+        break;
+}
+
+int sum = 0;
+
+Console.WriteLine("Введите три целых числа:");
+int a = int.Parse(Console.ReadLine()!);
+int b = int.Parse(Console.ReadLine()!);
+int c = int.Parse(Console.ReadLine()!);
+
+if (a > 0) sum += a;
+if (b > 0) sum += b;
+if (c > 0) sum += c;
+
+Console.WriteLine($"Сумма положительных чисел: {sum}");
+
+
+Console.WriteLine("Вы стоите перед первой дверью. Куда пойдёте?");
+Console.WriteLine("A — Войти в комнату с огромным драконом.");
+Console.WriteLine("B — Пойти по тёмному коридору.");
+Console.Write("Ваш выбор (A или B): ");
+string? path = Console.ReadLine()?.Trim().ToUpper();
+
+if (path == "A") {
+    Console.WriteLine("\nДракон говорит: \"Кто не дышит, но живёт; хоть не нужно — много пьёт; и в жизни, и в смерти тело как лёд.\"");
+    Console.Write("Ваш ответ: ");
+    string? answer = Console.ReadLine()?.Trim().ToLower();
+
+    if (answer == "рыба") {
+        Console.WriteLine("Дракон кивает и открывает дверь в следующую комнату. Вы спасены!");
+    }
+    else {
+        Console.WriteLine("Неверный ответ! Дракон вас съел. Игра окончена.");
+    }
+}
+else if (path == "B") {
+    Console.WriteLine("\nВы в тёмной комнате перед двумя дверями:");
+    Console.WriteLine("1 — Левая дверь");
+    Console.WriteLine("2 — Правая дверь");
+    Console.Write("Выберите дверь (1 или 2): ");
+    string? door = Console.ReadLine()?.Trim();
+
+    switch (door) {
+        case "1":
+            Console.WriteLine("Поздравляем! За дверью скрыты сокровища Dungeon Master’а!");
+            break;
+        case "2":
+            Console.WriteLine("О нет! Вы попали в ловушку с ядовитыми шипами.");
+            break;
+        default:
+            Console.WriteLine("Вы замешкались в темноте и заблудились.");
+            break;
+    }
+}
+else {
+    Console.WriteLine("Такого пути не существует. Вы остались у входа в лабиринт.");
+}
